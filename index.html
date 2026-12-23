@@ -96,7 +96,7 @@
       <pre class="example javascript" title="Sharing text and URL">
         shareButton.addEventListener("click", async () =&gt; {
           try {
-            await navigator.share({ title: "Example Page", url: "" });
+            await navigator.share({ title: "Example Page", url: location.href });
             console.log("Data was shared successfully");
           } catch (err) {
             console.error("Share failed:", err.message);
@@ -104,9 +104,10 @@
         });
       </pre>
       <p>
-        Note that a {{ShareData/url}} of `''` refers to the current page URL,
-        just as it would in a link. Any other absolute or relative URL can also
-        be used.
+        Using `location.href` includes the current page's URL fragment, if any.
+        A relative {{ShareData/url}} is resolved against the document's base
+        URL. For example, an empty string resolves to that URL without its
+        fragment.
       </p>
       <p>
         In response to this call to {{Navigator/share()}}, the user agent would
